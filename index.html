@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="theme-color" content="#070405">
+<title>My Yeobo ❤️</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23c8173a' d='M16 29S3 21 3 11.500C3 4 12 2 16 9c4-7 13-5 13 2.500C29 21 16 29 16 29z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Manrope:wght@300;400;600&family=Noto+Serif+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070405;--red:#8e0f26;--red2:#c8173a;--pink:#ff6f91;--text:#f7ecee;--muted:#b9a3a8;
+  --serif:"Cormorant Garamond","Noto Serif Bengali",Georgia,serif;--sans:"Manrope","Noto Serif Bengali",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:300 16px/1.7 var(--sans);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60vmax 50vmax at 85% 10%,rgba(142,15,38,.35),transparent 70%),radial-gradient(55vmax 50vmax at 5% 80%,rgba(200,23,58,.18),transparent 70%)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:24px;overflow:hidden}
+.hero-inner{position:relative}
+.hero h1{font-size:clamp(2.2rem,11vw,7.5rem);letter-spacing:.02em;animation:title 2.2s cubic-bezier(.2,.7,.2,1) both;text-shadow:0 0 60px rgba(200,23,58,.6)}
+.hero p{font:italic 400 clamp(1.15rem,4.5vw,1.6rem)/1.5 var(--serif);color:var(--muted);margin:12px 0 40px;animation:rise 1.4s 1.1s both}
+.btn{display:inline-block;padding:14px 34px;border-radius:99px;color:#fff;text-decoration:none;font-weight:600;letter-spacing:.08em;
+  background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 10px 40px rgba(200,23,58,.35);animation:rise 1.4s 1.7s both;transition:box-shadow .3s}
+.btn:hover{box-shadow:0 10px 55px rgba(255,111,145,.55)}
+.embers i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--pink);opacity:0;animation:float linear infinite}
+
+.nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:clamp(18px,6vw,48px);padding:14px 12px;
+  background:rgba(7,4,5,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav a{color:var(--muted);text-decoration:none;font-size:.82rem;text-transform:uppercase;letter-spacing:.14em}
+.nav a:hover{color:var(--pink)}
+
+section{max-width:1080px;margin:0 auto;padding:clamp(64px,10vw,120px) 20px 0;scroll-margin-top:30px}
+h2{font-size:clamp(2.1rem,6vw,3.2rem);text-align:center;margin-bottom:40px}
+h2::after{content:"";display:block;width:56px;height:2px;margin:14px auto 0;background:linear-gradient(90deg,var(--red2),var(--pink))}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,143,171,.16);border-radius:22px;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.empty{grid-column:1/-1;list-style:none;text-align:center;color:var(--muted);padding:36px 20px;max-width:520px;margin:0 auto;width:100%}
+
+.voice-list{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.note{padding:22px;min-width:0}
+.note.playing{border-color:rgba(255,111,145,.55);box-shadow:0 0 45px rgba(200,23,58,.3)}
+.note-head h3{font-size:1.45rem;overflow-wrap:anywhere}
+time{display:block;color:var(--pink);font-size:.78rem;letter-spacing:.08em}
+.wave{display:block;width:100%;height:56px;margin:16px 0 10px;cursor:pointer}
+.controls,.sub{display:flex;align-items:center;gap:12px}
+.sub{margin-top:6px}
+.play{flex:none;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--red2))}
+.time{margin-right:auto;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.mute{width:40px;height:40px}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:32px;min-width:0}
+.seek{flex:1;--p:0%}
+.vol{width:90px}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:rgba(255,255,255,.2)}
+.seek::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--pink) var(--p),rgba(255,255,255,.2) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:#fff}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,255,255,.2)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff}
+.error{color:var(--pink);font-size:.82rem}
+
+.gallery{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(46%,240px),1fr))}
+.tile{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#150b0e;border:1px solid rgba(255,143,171,.14)}
+.tile img,.memory-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s}
+.tile:hover img,.memory-photo:hover img{transform:scale(1.07)}
+.tile.broken{color:var(--muted);font-size:.85rem}
+
+.timeline{list-style:none;position:relative;max-width:720px;margin:0 auto}
+.timeline li:not(.empty){position:relative;padding:0 0 36px 34px}
+.timeline li:not(.empty)::before{content:"";position:absolute;left:6px;top:8px;bottom:-8px;width:1px;background:rgba(255,111,145,.3)}
+.timeline li:not(.empty)::after{content:"";position:absolute;left:0;top:8px;width:13px;height:13px;border-radius:50%;background:var(--red2);box-shadow:0 0 16px var(--pink)}
+.memory{padding:22px;overflow-wrap:anywhere}
+.memory h3{font-size:1.5rem;margin:4px 0 6px}
+.memory p{color:var(--muted);white-space:pre-line}
+.memory-photo{display:block;width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;margin-bottom:16px}
+
+footer{text-align:center;padding:110px 24px calc(60px + env(safe-area-inset-bottom));font:italic 400 1.35rem/1.6 var(--serif);color:var(--muted)}
+
+.lightbox{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(3,1,2,.96);animation:fade .35s}
+.lightbox figure{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 12px}
+.lightbox img{max-width:100%;max-height:calc(100% - 40px);border-radius:10px;opacity:0;transform:scale(.96);transition:opacity .4s,transform .4s}
+.lightbox img.in{opacity:1;transform:none}
+figcaption{color:var(--muted);margin-top:12px;text-align:center}
+.lightbox button{position:absolute;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.1);font-size:1.5rem;z-index:1}
+.lb-close{top:calc(12px + env(safe-area-inset-top));right:12px}
+.lb-prev{left:10px;bottom:16px}
+.lb-next{right:10px;bottom:16px}
+
+.reveal{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .9s,transform .9s}
+.reveal.show{opacity:1;transform:none}
+@keyframes title{from{opacity:0;transform:scale(1.25);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes float{0%{transform:translateY(0);opacity:0}15%{opacity:.7}100%{transform:translateY(-100vh);opacity:0}}
+/* Reduced motion: keep soft fades, drop movement */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero h1,.hero p,.btn{animation-name:fade}
+  .embers{display:none}
+  .reveal{transform:none}
+}
+
+/* ---- Part 2 ---- */
+.form{display:grid;gap:14px;max-width:420px;margin:0 auto;padding:28px 22px}
+.form h2,.form h3{margin:0}
+label{display:grid;gap:4px;font-size:.82rem;color:var(--muted)}
+input:not([type=range]),textarea,select{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--text);background:rgba(0,0,0,.4);
+  border:1px solid rgba(255,143,171,.25);border-radius:12px;padding:11px 12px;color-scheme:dark}
+.form .btn{border:0;animation:none;color:#fff}
+button:disabled{opacity:.5;cursor:default}
+button,.btn,a,input{touch-action:manipulation}
+button{-webkit-tap-highlight-color:transparent}
+button:active:not(:disabled),.btn:active{transform:scale(.96)}
+.status{font-size:.85rem;color:var(--muted)}
+.status:empty{display:none}
+.status.error{color:var(--pink)}
+.account{margin-top:18px;font:400 .82rem var(--sans);font-style:normal}
+.account a,.account button{color:var(--muted);text-decoration:underline;margin:0 10px;padding:8px}
+.loading .play::after{content:"";display:block;width:20px;height:20px;margin:auto;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .8s linear infinite}
+.tile img:not(.loaded){opacity:0}
+.tile img{transition:opacity .4s,transform .7s}
+.lightbox.busy figure::after{content:attr(data-loading);position:absolute;color:var(--muted)}
+.loading-text{grid-column:1/-1;list-style:none;text-align:center;color:var(--muted)}
+.embers.paused i{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* Blur is expensive on phones: use a solid glass tint there */
+@media (pointer:coarse){
+  .glass,.nav{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .glass{box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  .nav{background:rgba(7,4,5,.95)}
+}
+.lite .glass,.lite .nav{backdrop-filter:none;-webkit-backdrop-filter:none}
+.lite .hero h1{animation-name:rise}
+@media (hover:none){.tile:hover img,.memory-photo:hover img{transform:none}}
+@media (prefers-reduced-motion:reduce){
+  button:active:not(:disabled),.btn:active{transform:none}
+  .tile:hover img,.memory-photo:hover img{transform:none}
+  .lightbox img{transform:none}
+}
+
+/* ---- Admin page ---- */
+.admin{max-width:760px;margin:0 auto;padding:24px 16px 80px;display:grid;gap:22px}
+.admin h1{font-size:2rem}
+.admin .form{max-width:none;margin:0;width:100%}
+.admin header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.admin header a,.plain{color:var(--muted);text-decoration:underline;padding:8px}
+#panel{display:grid;gap:22px}
+.rows{display:grid;gap:12px}
+.row{display:grid;gap:10px;padding:14px;min-width:0}
+.row img{width:96px;height:96px;object-fit:cover;border-radius:12px}
+.row .actions{display:flex;flex-wrap:wrap;gap:8px}
+.row button,.filebtn{border:1px solid rgba(255,143,171,.35);border-radius:99px;padding:8px 18px;font-size:.85rem;cursor:pointer}
+.row button.danger{background:var(--red)}
+.filebtn input{position:absolute;opacity:0;width:1px;height:1px}
+.filebtn:focus-within{outline:2px solid var(--pink)}
+#message{position:sticky;bottom:12px;z-index:5;padding:12px 16px;border-radius:14px;background:#1d0b11;border:1px solid var(--red2)}
+#message:empty{display:none}
+
+.intro{max-width:600px;margin:-14px auto 40px;text-align:center;font:400 1.15rem/1.9 var(--serif);color:var(--muted)}
+.line{font:400 1.05rem/1.8 var(--serif);color:var(--text);margin-top:8px}
+.line:empty,.intro:empty{display:none}
+
+.lang{display:inline-flex;gap:4px;padding:4px;border-radius:99px;border:1px solid rgba(255,143,171,.3);margin-bottom:22px}
+.lang button{padding:6px 16px;border-radius:99px;font-size:.85rem;color:var(--muted)}
+.lang button[aria-pressed=true]{background:var(--red2);color:#fff}
+.nav{flex-wrap:wrap;align-items:center;row-gap:8px}
+.nav .lang{margin:0}
+.nav .lang button{padding:2px 12px;font-size:.75rem}
+.shot{min-width:0}
+.shot .tile{display:block;width:100%}
+.shot figcaption{font:400 .98rem/1.6 var(--serif);margin:8px 2px 6px;text-align:left}
+
+.memory-photo{aspect-ratio:auto}
+.memory-photo img{height:auto}
+.memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.memory-grid .memory-photo{aspect-ratio:4/5;margin:0}
+.memory-grid .memory-photo img{height:100%}
+.memory-grid.shots .memory-photo{aspect-ratio:4/3;background:#0b0f14}
+.memory-grid.shots img{object-fit:contain}
+.memory-grid.shots .memory-photo:hover img{transform:none}
+.memory-video{display:block;width:100%;max-height:70vh;border-radius:14px;margin-bottom:16px;background:#000}
+
+/* ---- Phase 1: language switch, original-audio notes, video-backed recordings ---- */
+.topbar{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:30}
+.langswitch{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:99px;
+  background:rgba(12,6,8,.72);border:1px solid rgba(255,143,171,.35);box-shadow:0 6px 26px rgba(0,0,0,.45);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.langswitch button{position:relative;z-index:1;min-width:56px;min-height:36px;padding:0 14px;border-radius:99px;font-size:.82rem;
+  font-weight:600;letter-spacing:.06em;color:var(--muted);transition:color .3s}
+.langswitch button[aria-pressed=true]{color:#fff}
+.langswitch .thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:99px;
+  background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 0 18px rgba(200,23,58,.55);transition:transform .35s cubic-bezier(.3,.8,.3,1)}
+:root[data-lang=bn] .langswitch .thumb{transform:translateX(100%)}
+.langswitch button:active:not(:disabled){transform:none}
+html[lang=bn] body{line-height:1.85}
+html[lang=bn] .nav a{letter-spacing:.04em;text-transform:none}
+html[lang=bn] .btn{letter-spacing:.02em}
+.original-note{max-width:560px;margin:-22px auto 36px;text-align:center;font-size:.85rem;color:var(--muted);opacity:.85}
+.original-note::before{content:"🎧 "}
+time:empty{display:none}
+.note-head{display:grid;gap:2px}
+.badge{display:inline-flex;width:fit-content;margin-top:6px;padding:2px 12px;border-radius:99px;font-size:.74rem;letter-spacing:.04em;
+  color:var(--pink);border:1px solid rgba(255,143,171,.4);background:rgba(200,23,58,.12)}
+.from-video{border-color:rgba(255,143,171,.3)}
+.to-video,.to-voice{display:inline-block;margin-top:12px;padding:8px 2px;color:var(--pink);font-size:.85rem;text-decoration:none;border-bottom:1px solid rgba(255,111,145,.35)}
+.to-video:hover,.to-voice:hover{border-bottom-color:var(--pink)}
+.memory-video+.to-voice{margin:-4px 0 12px}
+li:target .memory,.note:target{border-color:rgba(255,111,145,.7);box-shadow:0 0 45px rgba(200,23,58,.35)}
+li[id],.note[id]{scroll-margin-top:70px}
+@media (max-width:420px){.langswitch button{min-width:48px;padding:0 10px}}
+
+/* ---- Photo wall: masonry that keeps each photo's own shape ---- */
+.gallery{display:block;columns:2;column-gap:14px}
+@media (min-width:640px){.gallery{columns:3;column-gap:18px}}
+.gallery .shot{break-inside:avoid;margin:0 0 18px;display:block}
+.gallery .tile{aspect-ratio:auto;padding:0;line-height:0;border-radius:16px;box-shadow:0 12px 34px rgba(0,0,0,.45);transition:box-shadow .4s,border-color .4s}
+.gallery .tile:hover{border-color:rgba(255,111,145,.5);box-shadow:0 14px 44px rgba(200,23,58,.3)}
+.gallery .tile img{height:auto;}
+.gallery .shot figcaption{font-size:.95rem;line-height:1.55;margin:9px 4px 0}
+.gallery .empty,.gallery .loading-text{column-span:all}
+.gallery .tile.broken{line-height:1.5;padding:40px 12px;color:var(--muted)}
+.noscript{text-align:center;padding:2rem}
+@media (prefers-reduced-motion:reduce){.gallery .tile{transition:none}}
+.skip{position:fixed;left:12px;top:-60px;z-index:40;padding:10px 16px;border-radius:99px;background:var(--red2);color:#fff;text-decoration:none;transition:top .2s}.skip:focus{top:12px}
+@media (max-width:700px){
+  .nav{justify-content:flex-start;gap:14px;padding:12px 150px 12px 16px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{white-space:nowrap;font-size:.74rem;letter-spacing:.08em}
+}
+.lightbox{z-index:50}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#voice" data-en="Skip to content" data-bn="মূল অংশে যান">Skip to content</a>
+<div class="topbar">
+  <div class="langswitch" role="group" data-aria-en="Language" data-aria-bn="ভাষা" aria-label="Language">
+    <span class="thumb" aria-hidden="true"></span>
+    <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="bn" lang="bn">বাংলা</button>
+  </div>
+</div>
+<header class="hero">
+  <div class="embers" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <h1 id="title"></h1>
+    <p id="subtitle"></p>
+    <a class="btn" href="#voice" data-en="Enter Memories" data-bn="স্মৃতিতে যাও">Enter Memories</a>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sections" data-aria-en="Sections" data-aria-bn="বিভাগসমূহ">
+  <a href="#voice" data-en="Her Voice" data-bn="তোমার কণ্ঠ">Her Voice</a><a href="#photos" data-en="Photos" data-bn="ছবি">Photos</a><a href="#memories" data-en="Memories" data-bn="স্মৃতি">Memories</a>
+</nav>
+
+<main>
+  <section id="gate" hidden>
+    <form id="login" class="glass form">
+      <h2 data-en="Private memories" data-bn="ব্যক্তিগত স্মৃতি">Private memories</h2>
+      <label><span data-en="Email" data-bn="ইমেইল">Email</span><input name="email" type="email" autocomplete="username" required></label>
+      <label><span data-en="Password" data-bn="পাসওয়ার্ড">Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit" data-en="Open" data-bn="খুলুন">Open</button>
+      <p class="status" role="status"></p>
+    </form>
+  </section>
+  <section id="voice"><h2 class="reveal" data-en="Her Voice 🎧" data-bn="তোমার কণ্ঠ 🎧">Her Voice 🎧</h2><p id="voiceIntro" class="intro reveal"></p><p class="original-note reveal" data-en="Every recording is her real voice, exactly as it was sent. Nothing has been changed." data-bn="প্রতিটি রেকর্ডিং তার আসল কণ্ঠ, ঠিক যেভাবে পাঠানো হয়েছিল। কিছুই বদলানো হয়নি।">Every recording is her real voice, exactly as it was sent. Nothing has been changed.</p><div id="voiceList" class="voice-list"></div></section>
+  <section id="photos"><h2 class="reveal" data-en="Our Photos 📸" data-bn="আমাদের ছবি 📸">Our Photos 📸</h2><div id="gallery" class="gallery"></div></section>
+  <section id="memories"><h2 class="reveal" data-en="Our Memories" data-bn="আমাদের স্মৃতি">Our Memories</h2><ol id="timeline" class="timeline"></ol></section>
+</main>
+
+<footer class="reveal"><p id="footer"></p>
+  <p class="account" hidden><a href="admin.html" id="manage" hidden data-en="Manage" data-bn="ব্যবস্থাপনা">Manage</a> <button type="button" id="signout" data-en="Sign out" data-bn="সাইন আউট">Sign out</button></p>
+</footer>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" data-aria-en="Photo viewer" data-aria-bn="ছবি দেখার জানালা" hidden>
+  <button class="lb-close" aria-label="Close" data-aria-en="Close" data-aria-bn="বন্ধ করুন">✕</button>
+  <button class="lb-prev" aria-label="Previous photo" data-aria-en="Previous photo" data-aria-bn="আগের ছবি">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" aria-label="Next photo" data-aria-en="Next photo" data-aria-bn="পরের ছবি">›</button>
+</div>
+
+<noscript><p class="noscript">Please turn on JavaScript to see these memories. / এই স্মৃতিগুলো দেখতে JavaScript চালু করুন।</p></noscript>
+<script>
+/* Connect Supabase here (see README). Leave empty to use js/content.js instead.
+   Only the Project URL and the PUBLISHABLE (anon) key belong here. They are meant
+   to be public. NEVER paste the "secret" or "service_role" key into any file. */
+window.CONFIG = {
+  supabaseUrl: "",
+  supabaseKey: "",
+};
+
+</script>
+<script>
+/* ============================================================
+   EVERYTHING YOU EDIT IS IN THIS FILE.
+   Put files in media/voice and media/photos, then list them here.
+   Remove the // at the start of an example line to use it.
+   Keep the quotes and the commas.
+   Text can be one string, or { en: "English", bn: "বাংলা" }.
+   Dates are written as "YYYY-MM-DD" (or leave "").
+   ============================================================ */
+window.SITE = {
+  title: "MY YEOBO ❤️",
+  subtitle: { en: "A little piece of you, always with me.", bn: "তোমার একটুখানি, সবসময় আমার কাছে।" },
+  footer: { en: "Every little memory of you means everything to me. ❤️", bn: "তোমার ছোট ছোট সব স্মৃতি আমার কাছে অনেক দামি। ❤️" },
+
+  // Shown under the "Her Voice" heading
+  voiceIntro: { en: "I play your voice notes a lot. I already know what you said, but I still listen, because it's you.", bn: "তোমার ভয়েসগুলো আমি অনেকবার শুনি। কী বলেছো জানি, তবুও শুনি। কারণ ওটা তুমি।" },
+
+  // Her real voice notes. Add a date like date: "2026-11-22" when you know it; empty dates stay hidden.
+  voiceNotes: [
+    { file: "media/voice/yeobo-01.mp3", date: "",
+      title: { en: "Smiling already", bn: "হাসি চলে আসে" },
+      line: { en: "I press play and I'm already smiling.", bn: "প্লে দিলেই মুখে হাসি চলে আসে।" } },
+    { file: "media/voice/yeobo-02.mp3", date: "",
+      title: { en: "Once more", bn: "আরেকবার" },
+      line: { en: "It ends and I play it again. That's just a habit now.", bn: "শেষ হলে আবার চালাই। এটা অভ্যাস হয়ে গেছে।" } },
+    { file: "media/voice/yeobo-03.mp3", date: "",
+      title: { en: "Just once", bn: "একবারই শুনবো" },
+      line: { en: "I tell myself just once. It never works.", bn: "ভাবি একবার শুনেই রেখে দেবো। হয় না।" } },
+    { file: "media/voice/yeobo-04.mp3", date: "",
+      title: { en: "When I miss you", bn: "মিস করলে" },
+      line: { en: "When I miss you, this is where I come.", bn: "তোমাকে মিস করলে সোজা এখানে চলে আসি।" } },
+    { file: "media/voice/yeobo-05.mp3", date: "",
+      title: { en: "Short one", bn: "ছোট্টটা" },
+      line: { en: "It's short, but I love it.", bn: "ছোট হলেও এটা আমার খুব প্রিয়।" } },
+    { file: "media/voice/yeobo-06.mp3", date: "",
+      title: { en: "The way you talk", bn: "তোমার কথা বলা" },
+      line: { en: "I really like the way you talk.", bn: "তুমি যেভাবে কথা বলো, ওটা আমার খুব ভালো লাগে।" } },
+    { file: "media/voice/yeobo-07.mp3", date: "",
+      title: { en: "Bad mood", bn: "মুড অফ" },
+      line: { en: "Bad mood? This fixes it.", bn: "মুড যেমনই থাকুক, এটা শুনলে ঠিক হয়ে যায়।" } },
+    { file: "media/voice/yeobo-08.mp3", date: "",
+      title: { en: "Eyes closed", bn: "চোখ বন্ধ করে" },
+      line: { en: "With my eyes closed, it feels like you're right here.", bn: "চোখ বন্ধ করলে মনে হয় পাশেই আছো।" } },
+    { file: "media/voice/yeobo-09.mp3", date: "",
+      title: { en: "At night", bn: "রাতে" },
+      line: { en: "This sounds even better at night.", bn: "রাতে শুনলে আরও বেশি ভালো লাগে।" } },
+    { file: "media/voice/yeobo-10.mp3", date: "",
+      title: { en: "Mine", bn: "এটা আমার" },
+      line: { en: "Not sharing this one. It's mine.", bn: "এটা আর কাউকে শোনাবো না। এটা আমার।" } },
+    { file: "media/voice/yeobo-11.mp3", date: "",
+      title: { en: "Keeping it", bn: "রেখে দিলাম" },
+      line: { en: "I could never delete these.", bn: "এগুলো ডিলিট করার কথা ভাবতেই পারি না।" } },
+    { file: "media/voice/yeobo-12.mp3", date: "",
+      title: { en: "One last thing", bn: "শেষ কথা" },
+      line: { en: "Keep talking, I'll keep listening. Love you.", bn: "তুমি বলতে থেকো, আমি শুনবো। ভালোবাসি।" } },
+
+    // Video-backed recordings: they play the ORIGINAL audio track of the video file
+    // (the same file as in Memories, so nothing is copied or changed).
+    { file: "media/video/chipmunk.mp4", fromVideo: true, poster: "media/video/chipmunk.jpg", memory: "video-voice-1", date: "",
+      title: { en: "Our voice messages", bn: "আমাদের ভয়েস মেসেজ" },
+      line: { en: "The sound of this video, exactly as it was recorded.", bn: "এই ভিডিওর শব্দ, ঠিক যেভাবে রেকর্ড হয়েছিল।" } },
+    { file: "media/video/eyes.mp4", fromVideo: true, poster: "media/video/eyes.jpg", memory: "video-voice-2", date: "",
+      title: { en: "Your eyes and mine", bn: "তোমার চোখ, আমার চোখ" },
+      line: { en: "The sound of this video, exactly as it was recorded.", bn: "এই ভিডিওর শব্দ, ঠিক যেভাবে রেকর্ড হয়েছিল।" } },
+    { file: "media/video/voice-3.mp4", fromVideo: true, memory: "video-voice-3", date: "",
+      title: { en: "A little more of her voice", bn: "আরেকটু তোমার কণ্ঠ" },
+      line: { en: "The sound of this video, exactly as it was recorded.", bn: "এই ভিডিওর শব্দ, ঠিক যেভাবে রেকর্ড হয়েছিল।" } },
+    { file: "media/video/voice-4.mp4", fromVideo: true, memory: "video-voice-4", date: "",
+      title: { en: "Still listening", bn: "এখনও শুনছি" },
+      line: { en: "The sound of this video, exactly as it was recorded.", bn: "এই ভিডিওর শব্দ, ঠিক যেভাবে রেকর্ড হয়েছিল।" } },
+  ],
+
+  // Your photos
+  photos: [
+    { file: "media/photos/us-01.jpg",
+      caption: { en: "The sea was right there. I was still looking at you.", bn: "সামনে সাগর ছিল, আমি তবু তোমাকেই দেখছিলাম।" } },
+    { file: "media/photos/us-02.jpg",
+      caption: { en: "A night street and you next to me. That's enough.", bn: "রাতের রাস্তা আর পাশে তুমি। আর কিছু লাগে না।" } },
+    { file: "media/photos/us-03.jpg",
+      caption: { en: "Stay right here, like this.", bn: "এভাবেই পাশে থেকো।" } },
+    { file: "media/photos/us-04.jpg",
+      caption: { en: "No colours, still one of my favourites.", bn: "রং নেই, তবু আমার খুব প্রিয় একটা ছবি।" } },
+    { file: "media/photos/us-05.jpg",
+      caption: { en: "Lights, crowds, and you right beside me.", bn: "আলো আর ভিড়ের মাঝে একেবারে পাশে তুমি।" } },
+    { file: "media/photos/us-06.jpg",
+      caption: { en: "A quiet night road, and you leaning close.", bn: "নিরিবিলি রাতের রাস্তা, আর কাছে ঝুঁকে থাকা তুমি।" } },
+    { file: "media/photos/us-08.jpg",
+      caption: { en: "You make everything funny and beautiful at once.", bn: "তুমি সবকিছু একসাথে মজার আর সুন্দর করে তোলো।" } },
+    { file: "media/photos/us-09.jpg",
+      caption: { en: "The way you look at me.", bn: "তুমি যেভাবে আমার দিকে তাকাও।" } },
+    { file: "media/photos/us-10.jpg",
+      caption: { en: "Dressed up, standing close.", bn: "সেজেগুজে, পাশাপাশি।" } },
+  ],
+
+  // Timeline. Each can have photo: "", photos: ["", ""] or video: "" with poster: "".
+  memories: [
+    { date: "2026-11-22",
+      title: { en: "22 November", bn: "২২ নভেম্বর" },
+      text: { en: "Your head on my shoulder. I really like this one.", bn: "কাঁধে তোমার মাথা। এই ছবিটা আমার খুব পছন্দের।" },
+      photo: "media/memories/nov22.jpg" },
+    { date: "",
+      title: { en: "Walking together", bn: "পাশাপাশি হাঁটা" },
+      text: { en: "I like it when you hold my arm while we walk.", bn: "হাঁটার সময় তুমি হাতটা ধরে রাখলে আমার ভালো লাগে।" },
+      photos: ["media/memories/walk-1.jpg", "media/memories/walk-2.jpg"] },
+    { date: "",
+      title: { en: "Close", bn: "কাছাকাছি" },
+      text: { en: "Nothing needs to be said here.", bn: "এখানে আর কিছু বলার দরকার নেই।" },
+      photos: ["media/memories/close-1.jpg", "media/memories/close-2.jpg"] },
+    { date: "",
+      title: { en: "Our notes", bn: "আমাদের নোট" },
+      text: { en: "Same song on both our notes. I love this little thing of ours.", bn: "দুজনের নোটে একই গান। আমাদের এই ছোট্ট ব্যাপারটা আমার খুব প্রিয়।" },
+      photos: ["media/memories/note-1.jpg", "media/memories/note-2.jpg", "media/memories/note-3.jpg", "media/memories/note-4.jpg"], screenshots: true },
+    { date: "",
+      title: { en: "Our own little story", bn: "আমাদের নিজেদের ছোট্ট গল্প" },
+      text: { en: "Us, the way I like to imagine it.", bn: "আমরা দুজন, আমি যেভাবে কল্পনা করতে ভালোবাসি।" },
+      photo: "media/memories/story.jpg" },
+    { date: "",
+      title: { en: "Our voice messages", bn: "আমাদের ভয়েস মেসেজ" },
+      text: { en: "Her voice and mine, side by side, just as they were. I love watching this one.", bn: "তোমার কণ্ঠ আর আমার কণ্ঠ পাশাপাশি, ঠিক যেমন ছিল। এটা দেখতে আমার খুব ভালো লাগে।" },
+      video: "media/video/chipmunk.mp4", poster: "media/video/chipmunk.jpg", voiceId: "video-voice-1" },
+    { date: "",
+      title: { en: "Your eyes and mine", bn: "তোমার চোখ, আমার চোখ" },
+      text: { en: "Watch this one with the sound on.", bn: "এটা সাউন্ড অন করে দেখো।" },
+      video: "media/video/eyes.mp4", poster: "media/video/eyes.jpg", voiceId: "video-voice-2" },
+    { date: "",
+      title: { en: "A little more of her voice", bn: "আরেকটু তোমার কণ্ঠ" },
+      text: { en: "Best with the sound on.", bn: "সাউন্ড অন করে শোনো।" },
+      video: "media/video/voice-3.mp4", voiceId: "video-voice-3" },
+    { date: "",
+      title: { en: "Still listening", bn: "এখনও শুনছি" },
+      text: { en: "Best with the sound on.", bn: "সাউন্ড অন করে শোনো।" },
+      video: "media/video/voice-4.mp4", voiceId: "video-voice-4" },
+  ],
+};
+
+</script>
+<script>
+/* Generated by tools/peaks.py from the real audio. Do not edit. */
+window.PEAKS = {"media/video/chipmunk.mp4":{"duration":33.6,"peaks":[0.534,1.0,0.724,0.741,0.504,0.462,0.312,0.378,0.539,0.404,0.432,0.23,0.301,0.487,0.649,0.703,0.826,0.813,0.796,0.517,0.462,0.47,0.043,0.404,0.595,0.716,0.62,0.46,0.486,0.444,0.308,0.722,0.676,0.485,0.291,0.575,0.504,0.543,0.599,0.763,0.879,0.845,0.425,0.34,0.009,0.0,0.056,0.201,0.06,0.096,0.294,0.003,0.192,0.094,0.425,0.056,0.05,0.105,0.148,0.033,0.083,0.008,0.375,0.132,0.052,0.035,0.286,0.264,0.138,0.157,0.132,0.191,0.435,0.418,0.203,0.148,0.137,0.241,0.468,0.32,0.475,0.134,0.264,0.375,0.386,0.677,0.908,0.945,0.094,0.268,0.469,0.727,0.695,0.584,0.541,0.0]},"media/video/eyes.mp4":{"duration":24.68,"peaks":[0.524,0.42,0.723,0.854,0.875,0.798,0.826,0.855,0.856,0.748,0.861,0.925,0.869,0.804,0.847,0.856,0.834,0.744,0.819,0.807,0.889,0.828,0.816,0.772,0.814,0.938,0.878,0.909,0.87,0.923,0.794,0.827,0.821,0.766,0.805,0.826,0.825,0.737,0.909,0.744,0.739,0.842,0.837,0.839,0.776,0.946,0.822,0.845,0.86,0.793,0.839,0.761,0.846,0.887,0.858,0.858,0.792,0.917,0.836,0.928,0.883,0.912,0.911,0.863,0.78,0.953,0.958,0.844,1.0,0.867,0.786,0.928,0.638,0.832,0.809,0.975,0.868,0.857,0.826,0.916,0.815,0.827,0.858,0.654,0.906,0.941,0.886,0.949,0.814,0.875,0.779,0.685,0.918,0.859,0.88,0.622]},"media/video/voice-3.mp4":{"duration":46.09,"peaks":[0.016,0.49,0.625,0.533,0.529,0.625,0.445,0.54,0.031,0.631,0.368,0.493,0.389,0.239,0.033,0.314,0.45,0.438,0.329,0.939,0.794,0.466,0.404,0.391,0.331,0.399,0.328,0.028,0.315,0.481,0.61,0.488,0.655,0.433,0.654,0.05,0.556,0.491,0.36,0.416,0.176,0.137,0.508,0.595,0.297,0.43,0.892,0.678,0.139,0.394,0.343,0.355,0.345,0.205,0.412,0.61,0.312,0.348,0.408,0.378,0.413,0.191,0.414,0.343,0.483,1.0,0.346,0.566,0.217,0.377,0.279,0.467,0.206,0.439,0.268,0.553,0.21,0.449,0.484,0.528,0.784,0.497,0.581,0.036,0.307,0.521,0.418,0.173,0.636,0.588,0.43,0.401,0.337,0.244,0.286,0.184]},"media/video/voice-4.mp4":{"duration":52.59,"peaks":[0.06,0.185,0.264,0.119,0.116,0.136,0.137,0.143,0.139,0.156,0.119,0.11,0.188,0.249,0.15,0.148,0.188,0.137,0.14,0.139,0.127,0.127,0.204,0.2,0.129,0.118,0.129,0.129,0.172,0.145,0.128,0.116,0.103,0.257,0.219,0.169,0.149,0.157,0.147,0.11,0.154,0.434,0.561,0.564,0.753,0.615,0.543,0.536,0.367,0.234,0.069,0.704,0.638,0.466,0.534,0.669,0.526,0.67,0.472,0.357,0.357,0.424,0.431,0.242,0.633,0.461,0.369,0.606,0.519,0.505,0.765,0.545,0.728,0.404,0.586,0.384,0.219,0.437,0.395,0.238,0.663,0.618,0.497,0.713,0.746,0.607,0.505,1.0,0.985,0.518,0.564,0.272,0.111,0.126,0.122,0.228]},"media/voice/yeobo-01.mp3":{"duration":18.89,"peaks":[0.024,0.03,0.029,0.223,0.322,0.351,0.205,0.5,0.322,0.616,0.495,0.486,0.531,0.514,0.337,0.326,0.472,0.6,0.597,0.779,0.461,0.73,0.265,0.023,0.029,0.055,0.651,0.585,0.501,0.856,0.729,1.0,0.93,0.739,0.688,0.714,0.687,0.568,0.597,0.528,0.509,0.271,0.561,0.235,0.311,0.257,0.239,0.205,0.209,0.049,0.127,0.17,0.17,0.171,0.285,0.366,0.166,0.03,0.025,0.793,0.782,0.295,0.325,0.297,0.414,0.467,0.859,0.647,0.196,0.033,0.037,0.758,0.701,0.636,0.366,0.3,0.693,0.554,0.684,0.634,0.564,0.638,0.702,0.612,0.563,0.369,0.581,0.756,0.495,0.532,0.28,0.383,0.343,0.208,0.158,0.083]},"media/voice/yeobo-02.mp3":{"duration":41.53,"peaks":[0.035,0.238,0.304,0.373,0.478,0.355,0.684,0.502,0.587,0.437,0.336,0.448,0.315,0.285,0.257,0.301,0.063,0.678,0.513,0.477,0.732,0.299,0.231,0.311,0.399,0.201,0.373,0.682,0.475,0.486,0.936,0.547,0.605,0.38,0.466,0.348,0.459,0.306,0.306,0.569,0.334,0.108,0.303,0.408,0.33,0.326,0.234,0.448,0.235,0.262,0.728,0.792,1.0,0.408,0.453,0.284,0.64,0.723,0.682,0.58,0.826,0.822,0.8,0.544,0.454,0.165,0.051,0.431,0.416,0.725,0.337,0.346,0.634,0.748,0.663,0.445,0.743,0.497,0.687,0.777,0.42,0.813,0.823,0.298,0.379,0.775,0.515,0.655,0.341,0.367,0.504,0.379,0.513,0.517,0.041,0.039]},"media/voice/yeobo-03.mp3":{"duration":37.49,"peaks":[0.034,0.347,0.708,0.429,0.41,0.384,0.419,0.336,0.602,0.655,0.594,0.503,0.425,0.239,0.406,0.399,0.544,0.221,0.426,0.43,0.037,0.264,0.222,0.325,0.432,0.023,0.024,0.176,0.386,0.57,0.538,0.681,0.912,0.65,0.415,0.367,0.507,0.26,0.441,0.04,0.186,0.299,0.538,0.39,0.673,0.442,0.474,0.575,0.341,0.254,0.134,0.231,0.228,0.046,0.418,0.395,0.515,0.644,0.746,1.0,0.729,0.845,0.638,0.609,0.373,0.261,0.362,0.481,0.481,0.619,0.64,0.419,0.474,0.361,0.441,0.463,0.346,0.577,0.569,0.433,0.245,0.424,0.357,0.275,0.252,0.5,0.038,0.271,0.354,0.258,0.298,0.421,0.447,0.31,0.296,0.265]},"media/voice/yeobo-04.mp3":{"duration":10.21,"peaks":[0.02,0.037,0.039,0.034,0.494,0.58,0.625,0.597,0.563,0.669,0.897,0.471,0.893,0.83,0.895,0.814,0.947,1.0,0.661,0.563,0.612,0.621,0.548,0.599,0.56,0.63,0.734,0.68,0.59,0.463,0.179,0.423,0.405,0.316,0.404,0.7,0.31,0.628,0.891,0.843,0.816,0.516,0.586,0.789,0.874,0.484,0.672,0.79,0.734,0.214,0.56,0.044,0.456,0.577,0.581,0.543,0.483,0.322,0.222,0.052,0.026,0.655,0.65,0.551,0.158,0.399,0.64,0.521,0.243,0.365,0.564,0.47,0.092,0.369,0.293,0.229,0.349,0.382,0.264,0.214,0.24,0.228,0.191,0.178,0.2,0.368,0.411,0.334,0.394,0.437,0.273,0.027,0.028,0.03,0.044,0.04]},"media/voice/yeobo-05.mp3":{"duration":11.43,"peaks":[0.006,0.015,0.019,0.328,0.476,0.543,0.428,0.809,0.679,0.231,0.602,0.68,0.746,0.717,0.923,0.414,0.487,0.748,0.357,0.061,1.0,0.694,0.25,0.474,0.463,0.411,0.451,0.911,0.752,0.477,0.73,0.961,0.768,0.403,0.663,0.611,0.599,0.483,0.385,0.99,0.616,0.821,0.797,0.824,0.554,0.192,0.431,0.305,0.283,0.399,0.281,0.644,0.589,0.384,0.4,0.504,0.308,0.249,0.378,0.399,0.028,0.61,0.66,0.249,0.259,0.496,0.428,0.114,0.325,0.392,0.392,0.291,0.28,0.327,0.345,0.322,0.297,0.111,0.486,0.343,0.391,0.484,0.541,0.653,0.465,0.027,0.03,0.021,0.019,0.016,0.016,0.016,0.0,0.0,0.0,0.014]},"media/voice/yeobo-06.mp3":{"duration":37.97,"peaks":[0.024,0.304,0.675,0.825,0.689,0.411,0.417,0.211,0.414,0.682,0.479,0.334,0.197,0.44,0.433,0.247,0.228,0.248,0.24,0.219,0.21,0.102,0.162,0.038,0.396,0.333,0.746,0.468,0.491,0.436,0.318,0.338,0.534,0.836,0.801,0.261,0.533,0.665,0.447,0.503,0.414,0.26,0.208,0.109,0.129,0.159,0.024,0.005,0.224,0.731,0.42,0.29,0.257,0.08,0.44,1.0,0.553,0.298,0.317,0.025,0.216,0.379,0.487,0.46,0.457,0.273,0.319,0.299,0.165,0.179,0.241,0.491,0.569,0.209,0.837,0.031,0.878,0.769,0.821,0.365,0.476,0.029,0.251,0.23,0.136,0.578,0.742,0.852,0.515,0.448,0.419,0.212,0.193,0.234,0.31,0.337]},"media/voice/yeobo-07.mp3":{"duration":56.67,"peaks":[0.031,0.742,0.74,0.601,0.634,0.329,0.426,0.368,0.281,0.579,0.258,0.255,0.388,0.41,0.29,0.036,0.605,0.827,0.697,0.289,0.834,0.46,0.782,0.709,0.741,1.0,0.976,0.597,0.635,0.366,0.549,0.757,0.511,0.552,0.678,0.407,0.301,0.158,0.63,0.606,0.835,0.881,0.529,0.36,0.233,0.082,0.174,0.286,0.344,0.376,0.56,0.584,0.425,0.357,0.266,0.362,0.319,0.173,0.19,0.129,0.299,0.492,0.368,0.207,0.771,0.29,0.298,0.307,0.754,0.41,0.368,0.212,0.51,0.64,0.655,0.422,0.427,0.251,0.276,0.395,0.459,0.735,0.033,0.838,0.781,0.829,0.172,0.359,0.181,0.632,0.731,0.676,0.565,0.264,0.17,0.262]},"media/voice/yeobo-08.mp3":{"duration":24.11,"peaks":[0.116,0.099,0.233,0.343,0.478,0.523,0.518,0.432,0.214,0.338,0.411,0.296,0.113,0.574,0.707,0.663,0.893,0.668,0.576,0.528,0.491,0.105,0.143,0.653,0.48,0.755,0.684,0.568,0.358,0.44,0.366,0.498,0.513,0.388,0.611,0.337,0.547,0.214,0.372,0.341,0.19,0.098,0.548,0.845,0.792,0.634,0.229,0.317,0.436,0.427,0.153,0.141,0.573,0.422,0.835,0.666,0.706,0.481,0.639,0.681,0.101,0.357,1.0,0.837,0.877,0.576,0.56,0.548,0.62,0.378,0.703,0.497,0.398,0.351,0.346,0.41,0.103,0.12,0.157,0.17,0.219,0.167,0.312,0.456,0.354,0.262,0.117,0.39,0.257,0.362,0.266,0.54,0.233,0.169,0.102,0.103]},"media/voice/yeobo-09.mp3":{"duration":24.23,"peaks":[0.108,0.112,0.409,0.475,0.459,0.701,0.477,0.255,0.416,0.171,0.439,0.504,0.328,0.567,0.325,0.132,0.46,0.277,0.316,0.372,0.221,0.087,0.315,0.216,0.273,0.186,0.231,0.209,0.28,0.205,0.126,0.198,0.217,0.221,0.176,0.22,0.16,0.167,0.175,0.397,0.269,0.197,0.252,0.211,0.221,0.149,0.173,0.092,0.113,0.091,0.241,0.522,0.414,0.428,0.677,0.449,0.494,0.745,1.0,0.838,0.647,0.539,0.574,0.381,0.412,0.405,0.35,0.29,0.307,0.085,0.4,0.466,0.236,0.462,0.379,0.216,0.221,0.263,0.23,0.216,0.189,0.25,0.189,0.188,0.118,0.313,0.457,0.488,0.292,0.266,0.32,0.298,0.305,0.272,0.138,0.078]},"media/voice/yeobo-10.mp3":{"duration":58.25,"peaks":[0.08,0.314,0.419,0.358,0.316,0.378,0.228,0.293,0.254,0.42,0.433,0.302,0.217,0.229,0.268,0.237,0.359,0.274,0.273,0.116,0.148,0.419,0.426,0.498,0.636,0.448,0.434,0.338,0.443,0.352,0.239,0.12,0.292,0.287,0.289,0.552,0.43,0.234,0.194,0.079,0.432,0.532,0.453,0.209,0.349,0.376,0.332,0.349,0.273,0.229,0.447,0.371,0.494,0.483,0.266,0.26,0.604,0.489,0.522,0.148,0.411,0.589,0.413,0.299,0.308,0.365,0.667,0.497,0.42,0.887,0.628,0.438,0.37,0.33,0.716,0.905,0.663,0.942,0.441,0.64,0.761,1.0,0.595,0.354,0.219,0.622,0.778,0.469,0.505,0.545,0.227,0.372,0.387,0.616,0.59,0.371]},"media/voice/yeobo-11.mp3":{"duration":49.99,"peaks":[0.114,0.389,0.64,0.702,0.713,0.783,0.405,0.343,0.816,0.818,1.0,0.621,0.483,0.401,0.381,0.615,0.637,0.392,0.372,0.514,0.264,0.35,0.381,0.427,0.417,0.338,0.374,0.336,0.305,0.264,0.244,0.175,0.13,0.346,0.421,0.498,0.4,0.522,0.286,0.438,0.468,0.595,0.473,0.533,0.335,0.266,0.312,0.298,0.38,0.688,0.426,0.379,0.375,0.115,0.249,0.422,0.658,0.842,0.89,0.768,0.336,0.325,0.425,0.67,0.843,0.621,0.344,0.338,0.339,0.264,0.636,0.749,0.558,0.461,0.219,0.13,0.501,0.475,0.5,0.556,0.47,0.202,0.589,0.583,0.578,0.633,0.481,0.312,0.296,0.38,0.355,0.355,0.716,0.484,0.417,0.289]},"media/voice/yeobo-12.mp3":{"duration":60.29,"peaks":[0.379,0.56,0.664,0.872,0.682,0.316,0.383,0.504,0.844,0.475,0.432,0.417,0.385,0.795,0.857,0.425,0.231,0.379,0.9,0.688,0.764,0.402,0.414,0.498,0.336,0.226,0.583,0.654,0.611,0.382,0.69,0.481,0.191,0.655,0.721,0.524,0.208,0.527,0.609,0.383,0.301,0.222,0.585,0.761,0.567,0.785,0.658,0.585,0.473,0.342,0.792,0.788,0.751,1.0,0.289,0.722,0.893,0.849,0.535,0.404,0.195,0.644,0.8,0.436,0.547,0.398,0.409,0.455,0.445,0.674,0.554,0.335,0.439,0.575,0.491,0.767,0.105,0.908,0.785,0.784,0.467,0.326,0.536,0.692,0.743,0.489,0.64,0.207,0.442,0.428,0.656,0.399,0.437,0.362,0.365,0.191]}};
+window.DIMS = {"media/memories/close-1.jpg":[900,1600],"media/memories/close-2.jpg":[900,1600],"media/memories/note-1.jpg":[513,384],"media/memories/note-2.jpg":[535,388],"media/memories/note-3.jpg":[512,355],"media/memories/note-4.jpg":[517,387],"media/memories/nov22.jpg":[1231,1278],"media/memories/story.jpg":[1024,1536],"media/memories/walk-1.jpg":[1122,1402],"media/memories/walk-2.jpg":[1122,1402],"media/photos/us-01.jpg":[900,1600],"media/photos/us-02.jpg":[1086,1448],"media/photos/us-03.jpg":[1086,1448],"media/photos/us-04.jpg":[1080,1560],"media/photos/us-05.jpg":[941,1672],"media/photos/us-06.jpg":[1122,1402],"media/photos/us-08.jpg":[1122,1402],"media/photos/us-09.jpg":[1080,1920],"media/photos/us-10.jpg":[941,1672]};
+
+</script>
+<script>
+/* Small shared helpers */
+window.U = {
+  /* English on every fresh visit. The choice is kept only for this browsing session. */
+  lang: (() => { try { return sessionStorage.getItem("yeobo.lang") === "bn" ? "bn" : "en"; } catch { return "en"; } })(),
+  hooks: [],
+  /* Run fn now and again whenever the language changes (for labels set from code). */
+  onLang(fn) { U.hooks.push(fn); fn(); return () => { U.hooks = U.hooks.filter(h => h !== fn); }; },
+  /* Text that can change with the language, e.g. status messages. Pass null to clear. */
+  say(node, value) {
+    node.i18n = value; node.toggleAttribute("data-t", Boolean(value)); node.textContent = U.t(value);
+  },
+  /* A value can be a string, { en, bn } or a function returning a string. */
+  t(v) {
+    if (typeof v === "function") return v();
+    if (v && typeof v === "object") return v[U.lang] || v.en || v.bn || "";
+    return v || "";
+  },
+  /* Set text that follows the language switch */
+  bind(node, value) {
+    node.i18n = value; node.setAttribute("data-t", ""); node.textContent = U.t(value);
+    return node;
+  },
+  setLang(lang) {
+    U.lang = lang;
+    try { sessionStorage.setItem("yeobo.lang", lang); } catch { /* optional */ }
+    document.documentElement.lang = lang;
+    document.documentElement.dataset.lang = lang;
+    document.querySelectorAll("[data-t]").forEach(n => { n.textContent = U.t(n.i18n); });
+    document.querySelectorAll("[data-en]").forEach(n => { n.textContent = n.dataset[lang]; });
+    document.querySelectorAll("[data-aria-en]").forEach(n => n.setAttribute("aria-label", n.dataset[lang === "bn" ? "ariaBn" : "ariaEn"]));
+    document.querySelectorAll("[data-ph-en]").forEach(n => n.placeholder = n.dataset[lang === "bn" ? "phBn" : "phEn"]);
+    document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    if (document.getElementById("title")) document.title = lang === "bn" ? "আমার ইয়োবো ❤️" : "My Yeobo ❤️";
+    U.hooks.forEach(fn => fn());
+  },
+  el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  },
+  date(d) {
+    if (!d) return "";
+    const t = new Date(`${d}T00:00:00`);
+    return isNaN(t) ? d : t.toLocaleDateString(U.lang === "bn" ? "bn-BD" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+  },
+  peaks: (() => {
+    let ctx, queue = Promise.resolve();
+    /* One decode at a time, so low-end phones are not overloaded. */
+    return (buffer, bars = 64) => {
+      const job = queue.then(async () => {
+        ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+        const buf = await ctx.decodeAudioData(buffer);
+        const data = buf.getChannelData(0), size = Math.floor(data.length / bars);
+        const out = Array.from({ length: bars }, (_, i) => {
+          let sum = 0;
+          for (let j = i * size; j < (i + 1) * size; j++) sum += data[j] * data[j];
+          return Math.sqrt(sum / size) || 0;
+        });
+        const max = Math.max(...out) || 1;
+        return { peaks: out.map(v => Math.round(v / max * 1000) / 1000), duration: buf.duration };
+      });
+      queue = job.catch(() => {});
+      return job;
+    };
+  })(),
+};
+
+</script>
+<script>
+/* Minimal Supabase client. Permissions are enforced by the database (supabase/setup.sql),
+   not by this file. */
+(() => {
+  const C = window.CONFIG || {};
+  const url = (C.supabaseUrl || "").replace(/\/+$/, "");
+  const key = C.supabaseKey || "";
+  const BUCKET = "yeobo", STORE = "yeobo.session";
+
+  // Refuse to run with a key that would bypass every access rule.
+  let unsafe = key.startsWith("sb_secret_");
+  try { unsafe ||= JSON.parse(atob(key.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).role === "service_role"; } catch { /* not a JWT */ }
+
+  let session = null, refreshing = null;
+  try { session = JSON.parse(localStorage.getItem(STORE)); } catch { /* storage blocked */ }
+  const save = s => {
+    session = s;
+    try { s ? localStorage.setItem(STORE, JSON.stringify(s)) : localStorage.removeItem(STORE); } catch { /* memory only */ }
+  };
+  const keep = d => save({ access: d.access_token, refresh: d.refresh_token, expires: Date.now() + d.expires_in * 1000, user: d.user.id });
+
+  async function call(path, { method = "GET", body, headers = {}, auth = true } = {}) {
+    if (auth) await fresh();
+    const json = body && !(body instanceof Blob);
+    const res = await fetch(url + path, {
+      method,
+      headers: {
+        apikey: key,
+        ...(auth && session ? { Authorization: `Bearer ${session.access}` } : {}),
+        ...(json ? { "Content-Type": "application/json" } : {}),
+        ...headers,
+      },
+      body: json ? JSON.stringify(body) : body,
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+      const e = new Error(data?.message || data?.msg || data?.error_description || data?.error || `Request failed (${res.status})`);
+      e.status = res.status; e.code = data?.code;
+      throw e;
+    }
+    return data;
+  }
+
+  async function fresh() {
+    if (!session || Date.now() < session.expires - 60000) return;
+    refreshing ||= call("/auth/v1/token?grant_type=refresh_token", { method: "POST", body: { refresh_token: session.refresh }, auth: false })
+      .then(keep)
+      .catch(e => { if (e.status === 400 || e.status === 401) save(null); throw e; })
+      .finally(() => { refreshing = null; });
+    await refreshing;
+  }
+
+  const representation = { Prefer: "return=representation" };
+  const changed = rows => {
+    if (!rows?.length) throw new Error("Not allowed. Only the owner can change this.");
+    return rows[0];
+  };
+
+  window.Cloud = {
+    enabled: Boolean(url && key) && !unsafe,
+    unsafe,
+    get signedIn() { return Boolean(session); },
+    async signIn(email, password) {
+      keep(await call("/auth/v1/token?grant_type=password", { method: "POST", body: { email, password }, auth: false }));
+    },
+    async signOut() {
+      try { await call("/auth/v1/logout", { method: "POST" }); } catch { /* sign out locally anyway */ }
+      save(null);
+    },
+    async role() {
+      const rows = await call(`/rest/v1/members?select=role&user_id=eq.${session.user}`);
+      return rows[0]?.role || null;
+    },
+    list: () => call("/rest/v1/items?select=*&order=date.asc.nullslast,created_at.asc"),
+    insert: async row => changed(await call("/rest/v1/items", { method: "POST", body: row, headers: representation })),
+    update: async (id, row) => changed(await call(`/rest/v1/items?id=eq.${id}`, { method: "PATCH", body: row, headers: representation })),
+    remove: async id => changed(await call(`/rest/v1/items?id=eq.${id}`, { method: "DELETE", headers: representation })),
+    upload: (path, blob) => call(`/storage/v1/object/${BUCKET}/${path}`, { method: "POST", body: blob, headers: { "Content-Type": blob.type, "cache-control": "max-age=3600" } }),
+    removeFiles: paths => paths.length ? call(`/storage/v1/object/${BUCKET}`, { method: "DELETE", body: { prefixes: paths } }) : null,
+    /* Temporary private links (1 hour) */
+    async sign(paths) {
+      if (!paths.length) return {};
+      const rows = await call(`/storage/v1/object/sign/${BUCKET}`, { method: "POST", body: { expiresIn: 3600, paths } });
+      return Object.fromEntries(rows.filter(r => r.signedURL).map(r => [r.path, `${url}/storage/v1${r.signedURL}`]));
+    },
+  };
+})();
+
+</script>
+<script>
+/* Voice-note player. The waveform comes from the real audio file. */
+(() => {
+  const BARS = 64, KEY = "yeobo.pos.";
+  const all = new Set();
+  const { el } = U;
+  const clock = s => Number.isFinite(s) && s >= 0 ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "–:––";
+  const store = {
+    get(k) { try { return +localStorage.getItem(KEY + k) || 0; } catch { return 0; } },
+    set(k, v) { try { v ? localStorage.setItem(KEY + k, v.toFixed(1)) : localStorage.removeItem(KEY + k); } catch { /* optional */ } },
+  };
+  const TYPES = { mp3: "audio/mpeg", m4a: "audio/mp4", wav: "audio/wav", mp4: "audio/mp4" };
+  const M = {
+    voice: { en: "Voice note", bn: "ভয়েস নোট" },
+    missing: { en: "This voice note is missing.", bn: "এই ভয়েস নোটটি পাওয়া যায়নি।" },
+    format: { en: "This browser cannot play this audio format.", bn: "এই ব্রাউজার এই অডিও ফরম্যাট চালাতে পারছে না।" },
+    retry: { en: "Could not play. Tap to try again.", bn: "চালানো যায়নি। আবার ট্যাপ করুন।" },
+    net: { en: "Could not load. Check your connection and tap to retry.", bn: "লোড করা যায়নি। ইন্টারনেট দেখে আবার ট্যাপ করুন।" },
+    gone: { en: "This audio file is missing or cannot be played.", bn: "এই অডিও ফাইলটি নেই অথবা চালানো যাচ্ছে না।" },
+  };
+  const word = (en, bn) => U.lang === "bn" ? bn : en;
+
+  window.createPlayer = note => {
+    const hooks = [];
+    const name = () => U.t(note.title) || U.t(M.voice);
+    const card = el("article", note.fromVideo ? "note glass reveal from-video" : "note glass reveal");
+    const audio = new Audio();
+    audio.defaultPlaybackRate = 1; audio.playbackRate = 1;   // always the original speed
+    audio.preload = note.duration ? "none" : "metadata";
+
+    const head = el("div", "note-head");
+    head.append(U.bind(el("h3"), note.title || M.voice), U.bind(el("time", "when"), note.dateText));
+    if (note.fromVideo) {
+      const badge = el("p", "badge");
+      badge.append(el("span", "", "🎬 "), U.bind(el("span"), { en: "Audio from a video", bn: "ভিডিও থেকে নেওয়া অডিও" }));
+      head.append(badge);
+    }
+    const canvas = el("canvas", "wave");
+    canvas.setAttribute("aria-hidden", "true");
+    const play = el("button", "play", "▶");
+    play.type = "button";
+    const seek = el("input", "seek");
+    Object.assign(seek, { type: "range", min: 0, max: 1000, value: 0 });
+    hooks.push(U.onLang(() => seek.setAttribute("aria-label", word(`Position in ${name()}`, `${name()} — সময়`))));
+    const time = el("span", "time");
+    const mute = el("button", "mute", "🔊");
+    mute.type = "button";
+    const vol = el("input", "vol");
+    Object.assign(vol, { type: "range", min: 0, max: 1, step: 0.05, value: 1 });
+    vol.dataset.ariaEn = "Volume"; vol.dataset.ariaBn = "ভলিউম";
+    // iPhone/iPad ignore volume set by a web page, so only mute is shown there.
+    vol.hidden = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const status = el("p", "status");
+    status.setAttribute("role", "status");
+
+    const row = el("div", "controls");
+    row.append(play, seek);
+    const sub = el("div", "sub");
+    sub.append(time, mute, vol);
+    card.append(head, U.bind(el("p", "line"), note.line), canvas, row, sub);
+    if (note.fromVideo && note.memory) {
+      const watch = el("a", "to-video");
+      watch.href = `#${note.memory}`;
+      U.bind(watch, { en: "🎬 Watch the video in Memories", bn: "🎬 স্মৃতি বিভাগে ভিডিওটি দেখো" });
+      card.append(watch);
+    }
+    card.append(status);
+
+    let wave = note.peaks || null, loading = false, retried = false, pending = store.get(note.id), lastSaved = 0, lastBar = -1, raf = 0;
+    const say = m => { U.say(status, m); status.classList.toggle("error", Boolean(m)); };
+    const length = () => Number.isFinite(audio.duration) && audio.duration ? audio.duration : note.duration || 0;
+    const position = () => audio.readyState ? audio.currentTime : pending;
+    const ratio = () => length() ? Math.min(1, position() / length()) : 0;
+
+    function draw(force) {
+      const n = wave ? wave.length : BARS, bar = Math.ceil(ratio() * n);
+      if (!force && bar === lastBar) return;
+      const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+      if (!w) return;
+      lastBar = bar;
+      if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+      const g = canvas.getContext("2d");
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.clearRect(0, 0, w, h);
+      const step = w / n, bw = Math.max(1.5, step - 2);
+      for (let i = 0; i < n; i++) {
+        const bh = wave ? Math.max(4, Math.pow(wave[i], 0.8) * h) : 4;
+        g.fillStyle = i < bar ? "#ff6f91" : "rgba(255,255,255,.22)";
+        g.beginPath();
+        (g.roundRect || g.rect).call(g, i * step, (h - bh) / 2, bw, bh, bw / 2);
+        g.fill();
+      }
+    }
+    function update() {
+      seek.value = Math.round(ratio() * 1000);
+      seek.style.setProperty("--p", `${ratio() * 100}%`);
+      time.textContent = `${clock(position())} / ${clock(length() || NaN)}`;
+      draw();
+    }
+    function remember() {
+      const t = audio.currentTime, d = length();
+      // Only worth resuming for longer notes that are not nearly finished.
+      if (audio.readyState) store.set(note.id, d > 15 && t > 3 && t < d - 3 ? t : 0);
+    }
+    function state() {
+      const playing = !audio.paused;
+      card.classList.toggle("playing", playing);
+      card.classList.toggle("loading", loading);
+      play.textContent = loading ? "" : playing ? "❚❚" : "▶";
+      play.dataset.s = loading ? "l" : playing ? "p" : "s";
+      play.setAttribute("aria-label", word(`${loading ? "Loading" : playing ? "Pause" : "Play"} ${name()}`, `${name()} — ${loading ? "লোড হচ্ছে" : playing ? "থামান" : "চালান"}`));
+      play.setAttribute("aria-busy", loading);
+    }
+    function fail(message) {
+      loading = false; audio.pause();
+      say(message);
+      state();
+    }
+    function load(src) {
+      const ext = (note.path || note.src || "").split("?")[0].split(".").pop().toLowerCase();
+      if (TYPES[ext] && !audio.canPlayType(TYPES[ext])) { play.disabled = true; return fail(M.format); }
+      if (!src) { play.disabled = true; return fail(M.missing); }
+      audio.src = src;
+    }
+    function start() {
+      say(null);
+      loading = audio.readyState < 3; state();
+      audio.play().catch(e => { if (e.name !== "AbortError") fail(M.retry); });
+    }
+
+    play.onclick = () => {
+      if (audio.error) { loading = true; retried = false; state(); return reload(); }
+      if (!audio.paused) { audio.pause(); loading = false; return state(); }
+      start();
+    };
+    function jump(r) {
+      if (!length()) return;
+      pending = r * length();
+      if (audio.readyState) audio.currentTime = pending;
+      update();
+    }
+    seek.oninput = () => jump(seek.value / 1000);
+    canvas.onclick = e => { const b = canvas.getBoundingClientRect(); jump((e.clientX - b.left) / b.width); };
+    vol.oninput = () => { audio.volume = +vol.value; audio.muted = false; };
+    mute.onclick = () => { audio.muted = !audio.muted; };
+    audio.onvolumechange = () => { const off = audio.muted || !audio.volume; mute.textContent = off ? "🔇" : "🔊"; mute.dataset.off = off; muteLabel(); };
+    const muteLabel = () => mute.setAttribute("aria-label", mute.dataset.off === "true" ? word("Unmute", "শব্দ চালু করুন") : word("Mute", "শব্দ বন্ধ করুন"));
+    hooks.push(U.onLang(() => { muteLabel(); state(); update(); }));
+
+    const tick = () => { update(); raf = audio.paused ? 0 : requestAnimationFrame(tick); };
+    audio.onplay = () => { all.forEach(p => p !== api && p.pause()); document.querySelectorAll("video").forEach(v => v.pause()); state(); };
+    audio.onratechange = () => { if (audio.playbackRate !== 1) audio.playbackRate = 1; };
+    audio.onplaying = () => { loading = false; state(); if (!raf) tick(); };
+    audio.onwaiting = () => { if (!audio.paused) { loading = true; state(); } };
+    audio.oncanplay = () => { loading = false; state(); };
+    audio.onpause = () => { loading = false; remember(); state(); update(); };
+    audio.onended = () => { pending = 0; audio.currentTime = 0; store.set(note.id, 0); update(); };
+    audio.onloadedmetadata = () => { if (pending && pending < audio.duration) audio.currentTime = pending; update(); };
+    audio.ontimeupdate = () => {
+      pending = audio.currentTime;
+      if (Math.abs(audio.currentTime - lastSaved) > 5) { lastSaved = audio.currentTime; remember(); }
+      update();
+    };
+
+    // Private links expire after an hour: fetch a new one once, then give up politely.
+    async function reload() {
+      try {
+        const src = note.refresh ? await note.refresh() : note.src;
+        load(src);
+        if (src) { audio.load(); start(); }
+      } catch { fail(M.net); }
+    }
+    audio.onerror = () => {
+      const wanted = loading || !audio.paused;
+      if (note.refresh && !retried && wanted) { retried = true; return void reload(); }
+      fail(M.gone);
+    };
+
+    const size = new ResizeObserver(() => draw(true));
+    size.observe(canvas);
+    // Local files without saved waveform data are decoded only when near the screen.
+    const near = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      try {
+        const res = await fetch(note.src);
+        if (!res.ok || +res.headers.get("content-length") > 12e6) return;
+        wave = (await U.peaks(await res.arrayBuffer(), BARS)).peaks; draw(true);
+      } catch { /* flat line stays */ }
+    }, { rootMargin: "200px" });
+    if (!wave && note.src && !note.refresh) near.observe(card);
+
+    const api = {
+      card,
+      pause: () => audio.pause(),
+      destroy() {
+        remember(); cancelAnimationFrame(raf); size.disconnect(); near.disconnect();
+        hooks.forEach(off => off());
+        audio.onerror = audio.onpause = null; audio.pause(); audio.removeAttribute("src"); audio.load(); all.delete(api);
+      },
+    };
+    all.add(api);
+    addEventListener("pagehide", remember);
+    load(note.src); state(); update();
+    const destroy = api.destroy;
+    api.destroy = () => { removeEventListener("pagehide", remember); destroy(); };
+    return api;
+  };
+})();
+
+</script>
+<script>
+/* Photo grid + full-screen lightbox */
+(() => {
+  const box = document.getElementById("lightbox");
+  const img = box.querySelector("img");
+  const cap = box.querySelector("figcaption");
+  let items = [], index = 0, opener = null, startX = null;
+
+  function show(i) {
+    index = (i + items.length) % items.length;
+    img.classList.remove("in");
+    img.onload = () => { img.classList.add("in"); box.classList.remove("busy"); };
+    img.onerror = () => { box.classList.remove("busy"); U.say(cap, { en: "This photo could not be loaded.", bn: "ছবিটি লোড করা যায়নি।" }); };
+    box.classList.add("busy");
+    img.src = items[index].file;
+    img.alt = U.t(items[index].caption) || `Photo ${index + 1}`;
+    U.say(cap, items[index].caption);
+  }
+  U.onLang(() => { box.dataset.loading = U.t({ en: "Loading…", bn: "লোড হচ্ছে…" }); if (!box.hidden && items[index]) img.alt = U.t(items[index].caption) || `Photo ${index + 1}`; });
+  function open(list, i, from) {
+    items = list; opener = from;
+    box.hidden = false;
+    document.body.style.overflow = "hidden";
+    box.querySelectorAll(".lb-prev,.lb-next").forEach(b => b.hidden = list.length < 2);
+    show(i);
+    box.querySelector(".lb-close").focus();
+  }
+  function close() {
+    box.hidden = true;
+    img.removeAttribute("src");
+    document.body.style.overflow = "";
+    opener?.focus();
+  }
+
+  box.querySelector(".lb-close").onclick = close;
+  box.querySelector(".lb-prev").onclick = () => show(index - 1);
+  box.querySelector(".lb-next").onclick = () => show(index + 1);
+  box.onclick = e => { if (e.target === box || e.target.tagName === "FIGURE") close(); };
+  addEventListener("keydown", e => {
+    if (box.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(index - 1);
+    if (e.key === "ArrowRight") show(index + 1);
+    if (e.key === "Tab") {
+      const f = [...box.querySelectorAll("button:not([hidden])")];
+      e.preventDefault();
+      f[(f.indexOf(document.activeElement) + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+    }
+  });
+  box.addEventListener("touchstart", e => { startX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  box.addEventListener("touchend", e => {
+    if (startX === null || items.length < 2) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  window.Lightbox = { open, close: () => { if (!box.hidden) close(); } };
+})();
+
+</script>
+<script>
+/* Builds the page. Data comes from Supabase when configured, otherwise from content.js.
+   All text is inserted as plain text. */
+(() => {
+  const S = window.SITE || {};
+  const $ = id => document.getElementById(id);
+  const { el: make, date } = U;
+  const sections = ["voice", "photos", "memories"].map($);
+  let players = [];
+
+  ["title", "subtitle", "footer", "voiceIntro"].forEach(k => U.bind($(k), S[k]));
+  document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => U.setLang(b.dataset.lang));
+
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); }
+  }), { threshold: 0.08 });
+  const reveal = () => document.querySelectorAll(".reveal:not(.show)").forEach(n => io.observe(n));
+
+  const empty = (parent, en, bn) => parent.append(U.bind(make(parent.tagName === "OL" ? "li" : "p", "empty glass reveal"), { en, bn }));
+  const T = {
+    loading: { en: "Loading…", bn: "লোড হচ্ছে…" },
+    noPhoto: { en: "Photo not found", bn: "ছবি পাওয়া যায়নি" },
+    noVideo: { en: "This video could not be played.", bn: "এই ভিডিওটি চালানো যায়নি।" },
+    noAccess: { en: "This account has no access.", bn: "এই অ্যাকাউন্টের অ্যাক্সেস নেই।" },
+    again: { en: "Please sign in again.", bn: "অনুগ্রহ করে আবার সাইন ইন করুন।" },
+    loadFail: { en: "Could not load. Check your connection and reload the page.", bn: "লোড করা যায়নি। ইন্টারনেট দেখে পেজটি আবার লোড করুন।" },
+    opening: { en: "Opening…", bn: "খোলা হচ্ছে…" },
+    wrong: { en: "Wrong email or password.", bn: "ইমেইল বা পাসওয়ার্ড ভুল।" },
+    signFail: { en: "Could not sign in. Please try again.", bn: "সাইন ইন করা যায়নি। আবার চেষ্টা করুন।" },
+    unsafe: { en: "Unsafe setup: a secret key is in js/config.js. Remove it and rotate the key in Supabase.", bn: "অনিরাপদ সেটআপ: js/config.js-এ একটি গোপন কী আছে। সেটি সরিয়ে Supabase-এ কী বদলে ফেলুন।" },
+  };
+  /* Labels set from code follow the language switch through data attributes. */
+  const aria = (node, en, bn) => { node.dataset.ariaEn = en; node.dataset.ariaBn = bn; node.setAttribute("aria-label", U.lang === "bn" ? bn : en); };
+  function picture(p, alt, sizes) {
+    const i = make("img");
+    i.loading = "lazy"; i.decoding = "async"; i.alt = alt;
+    const d = (window.DIMS || {})[p.file];            // known size: space is reserved, nothing jumps
+    if (d) { i.width = d[0]; i.height = d[1]; }
+    if (p.thumb && p.width) { i.sizes = sizes; i.srcset = `${p.thumb} 600w, ${p.file} ${p.width}w`; }
+    i.onload = () => i.classList.add("loaded");
+    i.src = p.thumb || p.file;
+    return i;
+  }
+
+  function render({ notes, photos, memories }) {
+    players.forEach(p => p.destroy());
+    ["voiceList", "gallery", "timeline"].forEach(id => $(id).replaceChildren());
+
+    players = notes.map(n => createPlayer(n));
+    $("voiceList").append(...players.map(p => p.card));
+    if (!notes.length) empty($("voiceList"), "Voice notes will appear here.", "ভয়েস নোট এখানে আসবে।");
+    // Give video-backed cards an anchor, so the Memories section can link to them.
+    notes.forEach((n, i) => { if (n.memory) players[i].card.id = `note-${n.memory}`; });
+
+    photos.forEach((p, i) => {
+      const b = make("button", "tile reveal");
+      b.type = "button";
+      aria(b, `Open photo ${i + 1}`, `ছবি ${i + 1} খুলুন`);
+      const im = picture(p, U.t(p.caption), "(max-width: 600px) 50vw, 260px");
+      im.onerror = () => { b.classList.add("broken"); b.disabled = true; U.bind(b, T.noPhoto); };
+      b.append(im);
+      b.onclick = () => Lightbox.open(photos, i, b);
+      const shot = make("figure", "shot");
+      shot.append(b, U.bind(make("figcaption"), p.caption));
+      $("gallery").append(shot);
+    });
+    if (!photos.length) empty($("gallery"), "Photos will appear here.", "ছবি এখানে আসবে।");
+
+    memories.forEach(m => {
+      const li = make("li", "reveal");
+      if (m.voiceId) li.id = m.voiceId;
+      const card = make("article", "glass memory");
+      if (m.photo?.file) {
+        const b = make("button", "memory-photo");
+        b.type = "button";
+        aria(b, "Open photo", "ছবি খুলুন");
+        const im = picture(m.photo, U.t(m.title), "(max-width: 760px) 90vw, 650px");
+        im.onerror = () => b.remove();
+        b.append(im);
+        b.onclick = () => Lightbox.open([{ file: m.photo.file, caption: m.title }], 0, b);
+        card.append(b);
+      }
+      if (m.photos?.length) {
+        const grid = make("div", m.screenshots ? "memory-grid shots" : "memory-grid");
+        const list = m.photos.map(p => ({ file: p.file, caption: m.title }));
+        list.forEach((p, i) => {
+          const b = make("button", "memory-photo");
+          b.type = "button";
+          aria(b, `Open photo ${i + 1}`, `ছবি ${i + 1} খুলুন`);
+          const im = picture(p, U.t(m.title), "(max-width: 760px) 45vw, 320px");
+          im.onerror = () => b.remove();
+          b.append(im);
+          b.onclick = () => Lightbox.open(list, i, b);
+          grid.append(b);
+        });
+        card.append(grid);
+      }
+      if (m.video) {
+        const v = make("video", "memory-video");
+        v.controls = true; v.preload = "none"; v.playsInline = true;
+        v.setAttribute("playsinline", "");
+        if (m.poster) v.poster = m.poster;
+        v.src = m.video;
+        aria(v, `Video: ${m.title.en || ""}`, `ভিডিও: ${m.title.bn || m.title.en || ""}`);
+        v.onerror = () => v.replaceWith(U.bind(make("p", "status error"), T.noVideo));
+        v.onloadedmetadata = () => { v.defaultPlaybackRate = 1; v.playbackRate = 1; };
+        v.onplay = () => {
+          players.forEach(p => p.pause());
+          document.querySelectorAll("video").forEach(o => o !== v && o.pause());
+        };
+        card.append(v);
+        // The same file also plays as a recording in the Her Voice section.
+        if (m.voiceId) {
+          const link = make("a", "to-voice");
+          link.href = `#note-${m.voiceId}`;
+          U.bind(link, { en: "🎧 Listen to the audio in Her Voice", bn: "🎧 তোমার কণ্ঠ বিভাগে শুধু অডিওটি শোনো" });
+          card.append(link);
+        }
+      }
+      card.append(U.bind(make("time"), () => date(m.date)), U.bind(make("h3"), m.title), U.bind(make("p"), m.text));
+      li.append(card);
+      $("timeline").append(li);
+    });
+    if (!memories.length) empty($("timeline"), "Our moments will appear here.", "আমাদের মুহূর্তগুলো এখানে আসবে।");
+    U.setLang(U.lang);
+    reveal();
+  }
+
+  /* ---- content.js mode ---- */
+  function localData() {
+    return {
+      notes: (S.voiceNotes || []).filter(n => n.file).map(n => {
+        const real = (window.PEAKS || {})[n.file] || {};   // measured from the actual audio by tools/peaks.py
+        return { id: n.file, src: n.file, title: n.title, line: n.line, dateText: () => date(n.date),
+          peaks: real.peaks || null, duration: real.duration || null, fromVideo: Boolean(n.fromVideo), poster: n.poster, memory: n.memory };
+      }),
+      // The same file listed twice is shown only once.
+      photos: [...new Map((S.photos || []).filter(p => p.file).map(p => [p.file.replace(/^\.?\//, ""), p])).values()],
+      memories: (S.memories || []).filter(m => m.title || m.text)
+        .sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"))
+        .map(m => ({ ...m, photo: m.photo ? { file: m.photo } : null, photos: (m.photos || []).map(file => ({ file })) })),
+    };
+  }
+
+  /* ---- Supabase mode ---- */
+  async function cloudData() {
+    const items = await Cloud.list();
+    const links = await Cloud.sign(items.flatMap(i => [i.path, i.thumb_path].filter(Boolean)));
+    const photo = i => i && { file: links[i.path], thumb: links[i.thumb_path], width: i.width, caption: i.title };
+    const byId = new Map(items.map(i => [i.id, i]));
+    return {
+      notes: items.filter(i => i.kind === "voice").map(i => ({
+        id: i.id, path: i.path, src: links[i.path], title: i.title, line: i.body, dateText: () => date(i.date),
+        duration: i.duration, peaks: Array.isArray(i.peaks) ? i.peaks : null,
+        refresh: async () => (await Cloud.sign([i.path]))[i.path],
+      })),
+      photos: items.filter(i => i.kind === "photo").map(photo),
+      memories: items.filter(i => i.kind === "memory").map(i => ({ date: i.date, title: i.title, text: i.body, photo: photo(byId.get(i.photo_id)) })),
+    };
+  }
+
+  let loadedAt = 0;
+  function gate(show, message = null) {
+    $("gate").hidden = !show;
+    sections.forEach(s => s.hidden = show);
+    document.querySelector(".nav").hidden = show;
+    document.querySelector(".btn[href]").href = show ? "#gate" : "#voice";
+    U.say($("login").querySelector(".status"), message);
+  }
+  async function openCloud() {
+    if (!Cloud.signedIn) return gate(true);
+    gate(false);
+    ["voiceList", "gallery", "timeline"].forEach(id => { if (!$(id).childElementCount) $(id).append(U.bind(make($(id).tagName === "OL" ? "li" : "p", "empty loading-text"), T.loading)); });
+    try {
+      const role = await Cloud.role();
+      if (!role) { await Cloud.signOut(); return gate(true, T.noAccess); }
+      document.querySelector(".account").hidden = false;
+      $("manage").hidden = role !== "owner";
+      render(await cloudData());
+      loadedAt = Date.now();
+    } catch (e) {
+      if (!Cloud.signedIn) return gate(true, T.again);
+      ["voiceList", "gallery", "timeline"].forEach(id => $(id).replaceChildren());
+      empty($("voiceList"), T.loadFail.en, T.loadFail.bn);
+      reveal();
+      console.warn(e.message);
+    }
+  }
+
+  $("login").onsubmit = async e => {
+    e.preventDefault();
+    const form = e.target, button = form.querySelector("button"), status = form.querySelector(".status");
+    if (button.disabled) return;
+    button.disabled = true; U.say(status, T.opening);
+    try {
+      await Cloud.signIn(form.email.value.trim(), form.password.value);
+      form.reset();
+      await openCloud();
+    } catch (err) {
+      U.say(status, err.status === 400 ? T.wrong : T.signFail);
+    } finally { button.disabled = false; }
+  };
+  $("signout").onclick = async () => {
+    $("signout").disabled = true;
+    Lightbox.close(); players.forEach(p => p.destroy()); players = [];
+    await Cloud.signOut();
+    location.reload();
+  };
+
+  const embers = document.querySelector(".embers");
+  const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (let i = 0; i < (weak ? 7 : 18); i++) {
+      const s = make("i");
+      s.style.cssText = `left:${Math.random() * 100}%;animation-delay:${-Math.random() * 14}s;animation-duration:${10 + Math.random() * 10}s`;
+      embers.append(s);
+    }
+    new IntersectionObserver(([e]) => embers.classList.toggle("paused", !e.isIntersecting)).observe(document.querySelector(".hero"));
+  }
+  document.documentElement.classList.toggle("lite", weak);
+
+  U.setLang(U.lang);
+  if (Cloud.enabled) {
+    openCloud();
+    // Refresh the hour-long photo links when returning to an old tab.
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && Cloud.signedIn && loadedAt && !document.querySelector(".note.playing") && Date.now() - loadedAt > 50 * 60000) openCloud();
+    });
+  } else if (Cloud.unsafe) {
+    sections.forEach(s => s.hidden = true);
+    $("gate").hidden = false;
+    $("login").replaceChildren(U.bind(make("p", "status error"), T.unsafe));
+  } else render(localData());
+  reveal();
+})();
+
+</script>
+</body>
+</html>
